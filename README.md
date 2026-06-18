@@ -1,5 +1,6 @@
 # NextSafar 🚀
 
+**🌍 Live Demo:** [https://nextsafarss-qmonjdp5n-chiccoos-projects.vercel.app/](https://nextsafarss-qmonjdp5n-chiccoos-projects.vercel.app/)
 NextSafar is a completely free, AI-powered Indian travel planner built with Next.js and the Groq API. It generates highly personalized itineraries, estimates realistic budgets, visualizes destinations on a map, and allows you to share your plans via custom URLs.
 
 ## Features
