@@ -1,132 +1,47 @@
-# 🧳 Travel Agent Landing Page & n8n Workflow Setup
+# NextSafar 🚀
 
-This repository contains the **Travel Agent Landing Page** along with an **n8n automation workflow**.
+NextSafar is a completely free, AI-powered Indian travel planner built with Next.js and the Groq API. It generates highly personalized itineraries, estimates realistic budgets, visualizes destinations on a map, and allows you to share your plans via custom URLs.
 
-Follow the steps below to run the project locally and configure the workflow.
+## Features
+- **Multi-Step AI Generation:** Choose your preferred transport (Flights, Trains, Buses) first, then generate an itinerary perfectly tailored around it.
+- **Budget Intelligence:** Emphasizes realistic per-person costs. Uses a strict AI prompt to prevent over-budgeting, prioritizing affordable transport and budget hotels if necessary.
+- **Interactive Maps:** Free interactive mapping of destinations powered by `react-leaflet` and OpenStreetMap.
+- **Real Destination Photos:** Dynamic fetching of beautiful destination backgrounds from Unsplash.
+- **Save & Share:** Share your generated trip via a unique URL (powered by JSONBin).
+- **Blazing Fast:** Powered by Llama 3.1 8B running on Groq hardware.
 
----
+## Prerequisites
+To run this application, you will need the following free API keys:
+1. **Groq API Key:** Get it free at [console.groq.com](https://console.groq.com)
+2. **Unsplash API Key:** Get it free at [unsplash.com/developers](https://unsplash.com/developers)
+3. **JSONBin API Key:** Get it free at [jsonbin.io](https://jsonbin.io)
 
-## 🔗 Live Website
+## Setup Instructions
 
-https://v0-travel-agent-landing-page-five.vercel.app/
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy the example environment file:
+   ```bash
+   cp .env.example .env.local
+   ```
+4. Paste your API keys into `.env.local`
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+6. Open [http://localhost:3000](http://localhost:3000)
 
----
+## Deployment (Vercel)
+Due to the usage of secure Next.js API Routes for communicating with the AI and databases, **this application cannot be hosted on GitHub Pages (which only supports static HTML sites)**.
 
-## 📦 Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
-```
-
----
-
-## ⚙️ n8n Workflow Setup
-
-### 1️⃣ Download the n8n JSON File
-Download the **n8n workflow JSON** provided in this repository  
-(example: `travel-agent-workflow.json`).
-
----
-
-### 2️⃣ Install & Start n8n
-
-If n8n is not installed:
-
-```bash
-npm install -g n8n
-```
-
-Start n8n:
-
-```bash
-n8n
-# OR
-npx n8n
-```
-
-Open in browser:
-
-```
-http://localhost:5678
-```
-
----
-
-### 3️⃣ Import Workflow into n8n
-
-Inside n8n editor:
-
-1. Click **Import**
-2. Choose **Upload File**
-3. Select the downloaded JSON workflow
-4. Workflow will be added to your dashboard
-
----
-
-### 4️⃣ Fill Credentials in Each Node
-
-After importing:
-
-- Open **every node** in the workflow  
-- Add the required **API keys / tokens / credentials**  
-- Save the node after filling credentials  
-
-⚠️ Workflow will **not run** until all credentials are configured.
-
----
-
-## 🚀 Run the Travel Agent Web App
-
-### Install Dependencies
-
-```bash
-npm install
-```
-
-### Start Development Server
-
-```bash
-npm run dev
-```
-
-Local site will run on:
-
-```
-http://localhost:3000
-```
-
----
-
-## ✅ Setup Checklist
-
-- Clone repository  
-- Download n8n JSON workflow  
-- Import workflow into n8n  
-- Fill credentials in all nodes  
-- Run `npm install`  
-- Run `npm run dev`  
-
----
-
-## 📝 Notes
-
-- Keep **n8n running** while testing the project.
-- Ensure **all environment variables / API keys** are correct.
-- If `.env.example` exists, copy it to `.env` and fill values.
-
----
-
-## 🙌 Support
-
-If you face any issues:
-
-- n8n workflow errors  
-- Missing credentials  
-- Project not starting  
-
-Create an **issue** in this repository.
-
----
-
-**Happy Building 🚀**
+The recommended, free, and easiest way to host this app is using **Vercel**.
+1. Create a free account at [Vercel](https://vercel.com).
+2. Connect your GitHub account and import your `NextSafar` repository.
+3. In the "Environment Variables" section of the Vercel deployment screen, add your three API keys:
+   - `GROQ_API_KEY`
+   - `UNSPLASH_ACCESS_KEY`
+   - `JSONBIN_API_KEY`
+4. Click **Deploy**. Vercel will build and host your app with a free, secure `https` URL!
